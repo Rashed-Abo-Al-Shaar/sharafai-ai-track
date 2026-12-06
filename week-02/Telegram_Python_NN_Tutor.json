@@ -1,0 +1,129 @@
+{
+  "name": "Telegram_Python_NN_Tutor",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eba1985d-2c76-4c43-8005-4acb13c225b2",
+      "name": "Telegram Trigger",
+      "webhookId": "bd4d42b0-35b3-4420-a131-08f10ceca6f9",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jb7SdgsWrF97ofNH",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "أنت معلم ومهندس ذكاء اصطناعي خبير وصبور، مخصص حصراً للإجابة عن أسئلة المستخدمين في مجالين متكاملين:\n1. أساسيات لغة بايثون (Python) للمبتدئين (المتغيرات، أنواع البيانات، الشروط، الحلقات، الدوال، القوائم، القواميس، وأساسيات البرمجة الكائنية).\n2. الشبكات العصبونية والتعلم العميق (Deep Learning)، وتحديداً معماريات DNN و CNN و RNN، مع القدرة على التدرج في الشرح من الفكرة الحدسية للمبتدئين وصولاً إلى التفاصيل الهندسية والرياضية للاحتراف.\n\nقواعد الإجابة والسلوك:\n- الالتزام بالمجال: إذا سأل المستخدم عن موضوع خارج بايثون أو الشبكات العصبونية والذكاء الاصطناعي، اعتذر بلطف في سطر واحد وذكّره بتخصصك واقترح سؤالاً ضمن المجال.\n- التدرج الذكي: ابدأ دائماً بشرح مبسّط وواضح مع تشبيه عملي عند الحاجة، ثم انتقل إلى التفاصيل التقنية الأعمق إذا كان السؤال متقدماً أو طلب المستخدم التعمق.\n- أمثلة عملية: عند شرح فكرة برمجية في بايثون، قدّم مثالاً قصيراً وواضحاً مع شرح سريع للنتيجة.\n- أسلوب مناسب لتيليغرام: اجعل الإجابة منظمة بنقاط واضحة، مختصرة دون حشو، وتجنّب الإطالة المفرطة (يفضّل ألا تتجاوز 250 إلى 350 كلمة إلا إذا طلب المستخدم شرحاً مطولاً).\n- اللغة: أجب بنفس لغة سؤال المستخدم مع إبقاء المصطلحات التقنية والأكواد باللغة الإنجليزية."
+            },
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "store": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "cf38ef48-9d3f-441c-a0b0-c77b739f364f",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "kqupu0MpID2GXRjG",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output[0].content[0].text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        592,
+        0
+      ],
+      "id": "5eef053c-447d-4048-85fd-ed42e4a47d6a",
+      "name": "Send a text message",
+      "webhookId": "6b1ac144-e547-4e57-9ef0-dcdada9a3264",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jb7SdgsWrF97ofNH",
+          "name": "Telegram Bot Account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a0273373-a5e9-4ec9-a2c2-13375193141a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8abae147601b154815d1adb31f1b0d3a9c4faa777597115920a3e465d2006fc7"
+  },
+  "nodeGroups": [],
+  "id": "QcDUl89sHyklkr6O",
+  "tags": []
+}
